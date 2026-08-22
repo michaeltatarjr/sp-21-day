@@ -1,4 +1,4 @@
-import type { CheckMap } from "../data/types";
+import type { CheckMap, PrepPane } from "../data/types";
 import {
   checkedCount,
   dayPlan,
@@ -12,9 +12,16 @@ type TodayViewProps = {
   day: number;
   checks: CheckMap;
   onCheck: (id: string, checked: boolean) => void;
+  onOpenPrep: (pane: PrepPane) => void;
 };
 
-export function TodayView({ day, checks, onCheck }: TodayViewProps) {
+function prepPaneForDay(day: number): PrepPane {
+  if (day === 7 || day === 14) return "sunday";
+  if (day === 6 || day === 13) return "saturday";
+  return "shop";
+}
+
+export function TodayView({ day, checks, onCheck, onOpenPrep }: TodayViewProps) {
   const hour = new Date().getHours();
   const action = nextAction(day, hour);
   const windows = supplementWindows(day);
@@ -22,6 +29,7 @@ export function TodayView({ day, checks, onCheck }: TodayViewProps) {
   const suppIds = windows.map((item) => `d${day}-${item.id}`);
   const progress = checkedCount(checks, suppIds);
   const weekend = weekendNote(day);
+  const prepPane = prepPaneForDay(day);
 
   return (
     <section className="stack">
@@ -30,10 +38,24 @@ export function TodayView({ day, checks, onCheck }: TodayViewProps) {
         <p>{action.body}</p>
       </article>
 
+      <article className="callout">
+        <h2>Meal prep</h2>
+        <p>
+          Saturday shopping lists and Sunday recipes live on the Prep tab — soup, roast veg, quinoa,
+          dressings, chia cups, then beef and tuna from Week B on.
+        </p>
+        <button type="button" className="chip" onClick={() => onOpenPrep(prepPane)}>
+          Open Prep
+        </button>
+      </article>
+
       {weekend ? (
         <article className="callout warn">
           <h2>Weekend task today</h2>
-          <p>{weekend} Open Shop or Cook for the checklist.</p>
+          <p>{weekend}</p>
+          <button type="button" className="chip" onClick={() => onOpenPrep(prepPane)}>
+            Open this weekend’s Prep
+          </button>
         </article>
       ) : null}
 

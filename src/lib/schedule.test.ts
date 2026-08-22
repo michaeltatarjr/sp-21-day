@@ -41,7 +41,9 @@ describe("phases", () => {
     expect(shopFocus(13)).toBe("C");
     expect(weekForDay(7)).toBe("A");
     expect(cookFocus(6)).toBe("B");
+    expect(cookFocus(7)).toBe("B");
     expect(cookFocus(13)).toBe("C");
+    expect(cookFocus(14)).toBe("C");
     expect(weekdayFor(1)).toBe("Monday");
     expect(weekdayFor(6)).toBe("Saturday");
   });

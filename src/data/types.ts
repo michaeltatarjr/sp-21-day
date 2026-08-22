@@ -1,4 +1,5 @@
-export type TabId = "today" | "shop" | "cook" | "drinks" | "rules";
+export type TabId = "today" | "prep" | "drinks" | "rules";
+export type PrepPane = "shop" | "saturday" | "sunday";
 export type WeekId = "A" | "B" | "C";
 export type Phase = "cleanse" | "green" | "protein";
 export type CheckMap = Record<string, boolean>;
@@ -37,6 +38,8 @@ export type CookTask = {
   when: "saturday" | "sunday";
   title: string;
   detail: string;
+  ingredients?: string[];
+  steps?: string[];
 };
 
 export type CookBlock = {
@@ -57,5 +60,6 @@ export type AppState = {
   tab: TabId;
   shopWeek: WeekId;
   cookWeek: WeekId;
+  prepPane: PrepPane;
   checks: CheckMap;
 };

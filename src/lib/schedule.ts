@@ -42,7 +42,9 @@ export function shopFocus(day: number): WeekId {
 }
 
 export function cookFocus(day: number): WeekId {
-  return weekForDay(day === 6 ? 8 : day === 13 ? 15 : day);
+  if (day <= 5) return "A";
+  if (day <= 12) return "B";
+  return "C";
 }
 
 export function weekdayFor(day: number): string {

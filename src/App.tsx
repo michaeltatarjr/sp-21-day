@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { CookView } from "./components/CookView";
 import { DrinksView } from "./components/DrinksView";
+import { PrepView } from "./components/PrepView";
 import { RulesView } from "./components/RulesView";
-import { ShopView } from "./components/ShopView";
 import { TodayView } from "./components/TodayView";
 import { TABS } from "./data/catalog";
-import type { AppState, TabId, WeekId } from "./data/types";
+import type { AppState, PrepPane, TabId, WeekId } from "./data/types";
 import {
   clampDay,
   cookFocus,
@@ -27,6 +26,7 @@ export default function App() {
   const day = clampDay(state.day);
   const phase = phaseFor(day);
   const protein = day >= 11 ? proteinPair(day) : null;
+  const prepWeek = state.shopWeek;
 
   const phaseText = useMemo(() => {
     if (phase === "cleanse") return "Cleanse";
@@ -48,12 +48,16 @@ export default function App() {
     setState((prev) => ({ ...prev, tab }));
   }
 
-  function setShopWeek(shopWeek: WeekId) {
-    setState((prev) => ({ ...prev, shopWeek }));
+  function openPrep(pane: PrepPane) {
+    setState((prev) => ({ ...prev, tab: "prep", prepPane: pane }));
   }
 
-  function setCookWeek(cookWeek: WeekId) {
-    setState((prev) => ({ ...prev, cookWeek }));
+  function setPrepWeek(week: WeekId) {
+    setState((prev) => ({ ...prev, shopWeek: week, cookWeek: week }));
+  }
+
+  function setPrepPane(prepPane: PrepPane) {
+    setState((prev) => ({ ...prev, prepPane }));
   }
 
   function onCheck(id: string, checked: boolean) {
@@ -99,22 +103,17 @@ export default function App() {
       </header>
 
       <main>
-        {state.tab === "today" ? <TodayView day={day} checks={state.checks} onCheck={onCheck} /> : null}
-        {state.tab === "shop" ? (
-          <ShopView
-            day={day}
-            shopWeek={state.shopWeek}
-            checks={state.checks}
-            onWeek={setShopWeek}
-            onCheck={onCheck}
-          />
+        {state.tab === "today" ? (
+          <TodayView day={day} checks={state.checks} onCheck={onCheck} onOpenPrep={openPrep} />
         ) : null}
-        {state.tab === "cook" ? (
-          <CookView
+        {state.tab === "prep" ? (
+          <PrepView
             day={day}
-            cookWeek={state.cookWeek}
+            week={prepWeek}
+            pane={state.prepPane}
             checks={state.checks}
-            onWeek={setCookWeek}
+            onWeek={setPrepWeek}
+            onPane={setPrepPane}
             onCheck={onCheck}
           />
         ) : null}

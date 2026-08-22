@@ -16,7 +16,7 @@ describe("parseState", () => {
     expect(parseState("[]").shopWeek).toBe("A");
   });
 
-  it("accepts a valid persisted snapshot", () => {
+  it("accepts a valid persisted snapshot and maps old Shop/Cook tabs to Prep", () => {
     const raw = JSON.stringify({
       day: 11,
       tab: "shop",
@@ -26,11 +26,18 @@ describe("parseState", () => {
     });
     expect(parseState(raw)).toEqual({
       day: 11,
-      tab: "shop",
+      tab: "prep",
       shopWeek: "B",
       cookWeek: "B",
+      prepPane: "shop",
       checks: { "d11-wake": true },
     });
+  });
+
+  it("opens Sunday recipes when the stored tab was Cook", () => {
+    const raw = JSON.stringify({ day: 7, tab: "cook", shopWeek: "B", cookWeek: "B" });
+    expect(parseState(raw).tab).toBe("prep");
+    expect(parseState(raw).prepPane).toBe("sunday");
   });
 
   it("ignores unknown tabs and out-of-range days", () => {

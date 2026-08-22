@@ -223,13 +223,54 @@ section h3 {
   border-bottom: 1px solid var(--line);
 }
 
+.callout .chip {
+  margin-top: 10px;
+}
+
+.recipe-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 4px 12px 12px;
+}
+
+.recipe-card.done {
+  opacity: 0.72;
+}
+
+.recipe-card .check-row {
+  border-bottom: 0;
+}
+
+.recipe-block {
+  margin-top: 4px;
+}
+
+.recipe-block h3 {
+  margin: 8px 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.recipe-block ul,
+.recipe-block ol {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+}
+
+.recipe-block li {
+  margin: 4px 0;
+}
+
 .tab-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   background: #0f1a14;
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
